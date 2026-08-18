@@ -25,6 +25,24 @@ alla prova il motore e a far vedere com'è fatto il sito pieno. Il contenuto ver
 restano le esercitazioni di papà: queste sono materiale altrui e vanno tenute
 solo finché non ci sono le sue.
 
+## Dove si vede
+
+**Online:** https://jarvis-00-ip.github.io/Tattiche-calcio
+
+Il sito si ripubblica da solo a ogni push su `main` (vedi
+`.github/workflows/pubblica.yml`). Su GitHub, invece, si vede solo il codice:
+le pagine stanno in `dist/`, che non è nel repo perché viene rigenerato.
+
+La prima volta bisogna dire a GitHub di usare le Actions per pubblicare:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**. Poi
+Actions → «Pubblica il sito» → Run workflow.
+
+**In locale**, senza pubblicare niente:
+
+```bash
+npm run build && npm run anteprima     # poi apri http://127.0.0.1:4174
+```
+
 ## Comandi
 
 ```bash

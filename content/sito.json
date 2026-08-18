@@ -2,7 +2,7 @@
   "_nota": "Testi del sito. Sono una BOZZA scritta per far vedere la forma della pagina: vanno riletti e riscritti con le vostre parole. I campi marcati \"daVerificare\" contengono affermazioni su persone e contatti che nessun documento conferma: finché restano così, la pagina li mostra evidenziati e in cima compare l'avviso di bozza. Quando i testi sono a posto, mettere \"bozza\": false.",
 
   "bozza": true,
-  "baseUrl": "",
+  "baseUrl": "https://jarvis-00-ip.github.io/Tattiche-calcio",
 
   "nome": "Schemi animati",
   "titolo": "Le esercitazioni che già usi, viste dalla squadra come le vedi tu.",

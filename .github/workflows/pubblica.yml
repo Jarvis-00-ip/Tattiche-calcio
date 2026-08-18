@@ -1,0 +1,55 @@
+name: Pubblica il sito
+
+# A ogni push su main: controlla le scene, genera il sito e lo mette online
+# su GitHub Pages. Non serve installare dipendenze: la generazione usa solo
+# Node e i file del repo (i video e le anteprime sono gia' in public/media).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una pubblicazione alla volta; se ne arriva un'altra, vince la piu' recente.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Controllo geometrico delle scene
+        run: node tools/verifica.mjs
+
+      - name: Genera il sito
+        run: node tools/build.mjs
+
+      - uses: actions/configure-pages@v5
+        with:
+          # se Pages non e' ancora attivo sul repo, prova ad attivarlo
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  pubblica:
+    needs: genera
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
