@@ -1,5 +1,5 @@
 {
-  "_nota": "Testi del sito. Sono una BOZZA scritta per far vedere la forma della pagina: vanno riletti e riscritti con le vostre parole. I campi marcati \"daVerificare\" contengono affermazioni su persone e contatti che nessun documento conferma: finché restano così, la pagina li mostra evidenziati e in cima compare l'avviso di bozza. Quando i testi sono a posto, mettere \"bozza\": false.",
+  "_nota": "Testi del sito. Sono una BOZZA scritta per far vedere la forma della pagina: vanno riletti e riscritti con le vostre parole. I campi marcati \"daVerificare\" contengono affermazioni che nessun documento conferma: finché restano così, la pagina li mostra evidenziati e in cima compare l'avviso di bozza. Quando i testi sono a posto, mettere \"bozza\": false.",
 
   "bozza": true,
   "baseUrl": "https://jarvis-00-ip.github.io/Tattiche-calcio",
@@ -7,6 +7,12 @@
   "nome": "Schemi animati",
   "titolo": "Le esercitazioni che già usi, viste dalla squadra come le vedi tu.",
   "frase": "Prendiamo un'esercitazione disegnata su un foglio e la trasformiamo in un'animazione di sei secondi: distanze vere, tempi veri, il movimento che si capisce al primo sguardo. Da mostrare in spogliatoio, in una riunione tecnica o su WhatsApp.",
+
+  "fatti": [
+    { "numero": "13", "testo": "animazioni pronte" },
+    { "numero": "105 × 68 m", "testo": "misure vere del campo" },
+    { "numero": "6\"", "testo": "il tempo per capire uno schema" }
+  ],
 
   "apertura": {
     "scena": "passante",
@@ -50,9 +56,9 @@
   "contatto": {
     "titolo": "Parliamone",
     "testo": "Scrivi cosa alleni e che problema vuoi far vedere alla squadra. Rispondiamo con un'idea di come lo renderemmo, prima di parlare di qualsiasi altra cosa.",
-    "daVerificare": true,
-    "email": "",
-    "whatsapp": "",
+    "daVerificare": false,
+    "email": "pietrocurcio2000@gmail.com",
+    "whatsapp": "+39 347 991 5000",
     "messaggioWhatsapp": "Ciao, ho visto le animazioni tattiche. Alleno la categoria ... e vorrei chiedervi una cosa."
   }
 }
