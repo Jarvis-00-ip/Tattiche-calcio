@@ -1,25 +1,58 @@
 {
-  "_nota": "Testi del sito. I campi con DA SCRIVERE vanno riempiti a mano: il testo del sito lo scrivete voi, non va generato. Finché restano così, le pagine li mostrano evidenziati.",
+  "_nota": "Testi del sito. Sono una BOZZA scritta per far vedere la forma della pagina: vanno riletti e riscritti con le vostre parole. I campi marcati \"daVerificare\" contengono affermazioni su persone e contatti che nessun documento conferma: finché restano così, la pagina li mostra evidenziati e in cima compare l'avviso di bozza. Quando i testi sono a posto, mettere \"bozza\": false.",
 
+  "bozza": true,
   "baseUrl": "",
-  "nome": "DA SCRIVERE — nome con cui vi presentate",
-  "frase": "DA SCRIVERE — una riga che dice cosa fate, senza gergo",
 
-  "contatti": {
-    "email": "",
-    "whatsapp": "",
-    "messaggioWhatsapp": "Ciao, ho visto le animazioni tattiche. Vorrei parlarne."
+  "nome": "Schemi animati",
+  "titolo": "Le esercitazioni che già usi, viste dalla squadra come le vedi tu.",
+  "frase": "Prendiamo un'esercitazione disegnata su un foglio e la trasformiamo in un'animazione di sei secondi: distanze vere, tempi veri, il movimento che si capisce al primo sguardo. Da mostrare in spogliatoio, in una riunione tecnica o su WhatsApp.",
+
+  "apertura": {
+    "scena": "passante",
+    "didascalia": "2 contro 2 con passante. L'obiettivo di ogni squadra in fase offensiva è mettere il pallone dietro l'ultimo difensore: qui si vede quando parte il passaggio e quando parte chi lo riceve."
+  },
+
+  "galleria": {
+    "titolo": "Le animazioni",
+    "intro": "Ogni animazione ha il suo indirizzo: si manda il link di quella, non del sito. L'immagine è il fotogramma finale, cioè lo schema completo con tutte le tracce."
   },
 
   "chiCeDietro": {
     "titolo": "Chi c'è dietro",
-    "testo": "DA SCRIVERE — l'esperienza di papà: anni nel settore giovanile e in prima squadra, categorie allenate, qualifiche, dove allena oggi. Tre o quattro righe.",
-    "foto": ""
+    "daVerificare": true,
+    "paragrafi": [
+      "Quarant'anni di campo, tra settore giovanile e prima squadra. [CATEGORIE ALLENATE] — [QUALIFICA/PATENTINO] — oggi allena [DOVE].",
+      "Le animazioni non escono da un software che muove pallini a caso. Ogni schema è costruito sull'esercitazione vera e poi controllato: le posizioni sono in metri reali sul campo regolamentare, e un passaggio che passerebbe a mezzo metro dal difensore — cioè un passaggio che in campo viene intercettato — non arriva alla pubblicazione, perché il controllo lo segnala prima."
+    ],
+    "foto": "",
+    "fotoAlt": "Foto sul campo"
   },
 
-  "cosaPossiamoFare": [
-    "DA SCRIVERE — formazione agli istruttori di una scuola calcio, con il manuale animato del metodo che resta alla società",
-    "DA SCRIVERE — conversione delle esercitazioni di un allenatore in animazioni pronte da mostrare alla squadra",
-    "DA SCRIVERE — supporto visivo per serate tecniche e relazioni"
-  ]
+  "cosaPossiamoFare": {
+    "titolo": "Cosa possiamo fare",
+    "voci": [
+      {
+        "titolo": "Formare gli istruttori di una scuola calcio",
+        "testo": "Una serata o un ciclo di incontri sui principi di tattica individuale, con il manuale animato del metodo della società che resta agli istruttori e si usa negli anni successivi."
+      },
+      {
+        "titolo": "Trasformare le tue esercitazioni in animazioni",
+        "testo": "Ci mandi gli schemi che usi — anche fotografati da un quaderno — e li restituiamo animati, in video pronto da mostrare alla squadra dal telefono."
+      },
+      {
+        "titolo": "Preparare il supporto visivo di una serata tecnica",
+        "testo": "Per una relazione o un corso: le figure che stavi per proiettare ferme, che invece si muovono, con i tempi giusti fra un movimento e l'altro."
+      }
+    ]
+  },
+
+  "contatto": {
+    "titolo": "Parliamone",
+    "testo": "Scrivi cosa alleni e che problema vuoi far vedere alla squadra. Rispondiamo con un'idea di come lo renderemmo, prima di parlare di qualsiasi altra cosa.",
+    "daVerificare": true,
+    "email": "",
+    "whatsapp": "",
+    "messaggioWhatsapp": "Ciao, ho visto le animazioni tattiche. Alleno la categoria ... e vorrei chiedervi una cosa."
+  }
 }

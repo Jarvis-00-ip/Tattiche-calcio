@@ -15,7 +15,7 @@ dati è in [`docs/formato-scena.md`](docs/formato-scena.md).
 | 1 — motore ed esportazione | ✅ fatto |
 | 2 — prima animazione vera | ✅ `passante`, **da far validare a papà** |
 | 3 — le altre animazioni | da fare, una alla volta |
-| 4 — sito (homepage, contatti) | struttura pronta, **testi da scrivere** |
+| 4 — sito (homepage, contatti) | homepage completa, **testi in bozza da riscrivere** |
 | 5 — pubblicazione e prova sul campo | da fare |
 
 Le animazioni attuali sono costruite sull'articolo del 2>2 di A. Pagan
@@ -91,8 +91,14 @@ Serve un ffmpeg con H.264: il pacchetto `ffmpeg-static` lo installa da solo con
 
 1. La validazione di papà sull'animazione `passante`: se il movimento non lo
    convince, si sistema ora, non dopo averne fatte sei.
-2. I testi in `content/sito.json`. Sono segnati `DA SCRIVERE` e restano
-   evidenziati in giallo nelle pagine finché non vengono sostituiti: vanno
-   scritti a mano, non generati.
-3. L'homepage vera (apertura, chi c'è dietro, cosa possiamo fare, contatti):
-   si costruisce quando i testi esistono.
+2. **I testi in `content/sito.json` sono una bozza**, scritta per far vedere la
+   forma della pagina. Vanno riscritti con le vostre parole: si sente subito la
+   differenza fra un allenatore che parla e un testo di marketing.
+   - la parte tecnica viene dall'articolo sul 2>2 ed è verificabile;
+   - **la biografia e i contatti no**: nessun documento li contiene, quindi i
+     dati dentro `[PARENTESI QUADRE]` sono buchi da riempire e i blocchi in
+     bozza sono segnalati in pagina finché non si mette `"bozza": false`.
+3. Email e numero WhatsApp: finché sono vuoti, in pagina compare il segnaposto
+   al posto dei pulsanti. Il modulo di contatto apre il programma di posta
+   (sito statico, nessun backend); se in futuro serve un modulo vero, si
+   aggancia a un servizio esterno senza toccare il resto.
