@@ -10,13 +10,37 @@
 
 import { readFile, readdir, mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createZip } from './zip.mjs';
 import { compileScene } from '../src/engine/scene.js';
 import { viewAspect } from '../src/engine/pitch.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIST = path.join(ROOT, 'dist');
+const ARCHIVIO = 'animazioni-tattiche.zip';
+
+/**
+ * Timbro di versione. Serve a rispondere alla domanda «l'aggiornamento e'
+ * arrivato o sto guardando la pagina vecchia in cache?»: e' scritto in pagina,
+ * quindi si legge senza aprire niente.
+ */
+function versione() {
+  const quando = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  try {
+    const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return `${quando} · ${sha}`;
+  } catch {
+    return quando; // fuori da un repo git: basta la data
+  }
+}
+
+const VERSIONE = versione();
 
 const esc = (s) =>
   String(s ?? '')
@@ -81,6 +105,7 @@ function barra(sito, up, { attiva = '' } = {}) {
       <span class="marchio__nome">${esc(sito.nome || 'Schemi animati')}</span>
     </a>
     <nav class="menu" aria-label="Sezioni del sito">${voci}</nav>
+    ${sito.bozza ? `<span class="versione" title="Versione pubblicata">${esc(VERSIONE)}</span>` : ''}
     ${
       wa
         ? `<a class="bottone bottone--whatsapp barra__cta" href="${esc(wa)}">${ICONA_WHATSAPP}<span>WhatsApp</span></a>`
@@ -100,7 +125,7 @@ function pie(sito, up) {
   <div class="contenitore pie__riga">
     <a class="marchio marchio--pie" href="${up}">${LOGO}<span class="marchio__nome">${esc(sito.nome || '')}</span></a>
     <p class="pie__contatti">${righe.join(' · ')}</p>
-    <p class="pie__nota">Schemi animati su misure reali del campo.</p>
+    <p class="pie__nota">Schemi animati su misure reali del campo. <span class="versione">${esc(VERSIONE)}</span></p>
   </div>
 </footer>`;
 }
@@ -261,7 +286,12 @@ function scenePage({ data, duration }, sito, vicine) {
 
     <div id="scena"></div>
     <p class="testo">${esc(data.description || '')}</p>
-    <p class="scarica"><a href="../../media/${data.id}.mp4" download>↓ Scarica il video (MP4, ${duration.toFixed(1)}s)</a></p>
+
+    <div class="scarica">
+      <a class="bottone" href="../../media/${data.id}.mp4" download>↓ Video MP4 · ${duration.toFixed(1)}s</a>
+      <a class="bottone" href="../../media/${data.id}-schema.png" download>↓ Immagine dello schema</a>
+      <button class="bottone" type="button" id="condividi" hidden>Condividi il video</button>
+    </div>
 
     <div class="due-colonne" data-comparsa>
       <div>${listBlock('Punti chiave', data.coachingPoints, 'punti--si')}</div>
@@ -280,6 +310,34 @@ function scenePage({ data, duration }, sito, vicine) {
   import { mount } from '../../assets/engine/index.js';
   const dati = await fetch('../../dati/${data.id}.json').then((r) => r.json());
   mount(document.getElementById('scena'), dati, { autoplay: false });
+</script>
+
+<script>
+// Sul telefono conviene passare dal foglio di condivisione: da li' il video
+// finisce su WhatsApp in due tocchi, senza cercarlo nei download.
+(function () {
+  var btn = document.getElementById('condividi');
+  if (!btn || !navigator.share) return;
+  btn.hidden = false;
+  btn.addEventListener('click', async function () {
+    var titolo = ${JSON.stringify(data.title)};
+    try {
+      var risposta = await fetch('../../media/${data.id}.mp4');
+      var file = new File([await risposta.blob()], '${data.id}.mp4', { type: 'video/mp4' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: titolo });
+        return;
+      }
+    } catch (e) {
+      // niente file: si condivide comunque il link
+    }
+    try {
+      await navigator.share({ title: titolo, url: location.href });
+    } catch (e) {
+      // condivisione annullata
+    }
+  });
+})();
 </script>
 `;
   return layout({
@@ -301,7 +359,7 @@ function scenePage({ data, duration }, sito, vicine) {
 // --- homepage -------------------------------------------------------------
 
 const card = (s, i) => `<li class="scheda" data-comparsa style="--ritardo:${(i % 3) * 70}ms">
-  <a href="esercizi/${s.data.id}/">
+  <a class="scheda__link" href="esercizi/${s.data.id}/">
     <span class="scheda__immagine">
       <img src="media/${s.data.id}-schema.png" alt="Schema completo: ${esc(s.data.title)}" loading="lazy" width="1600" height="${Math.round(1600 / viewAspect(s.data.view))}">
     </span>
@@ -311,6 +369,10 @@ const card = (s, i) => `<li class="scheda" data-comparsa style="--ritardo:${(i %
       <span class="etichetta">${esc(s.data.category || '')}</span>
     </span>
   </a>
+  <p class="scheda__scarica">
+    <a href="media/${s.data.id}.mp4" download>↓ Video</a>
+    <a href="media/${s.data.id}-schema.png" download>↓ Immagine</a>
+  </p>
 </li>`;
 
 /** La galleria segue l'ordine didattico dichiarato nelle scene, non l'alfabeto. */
@@ -331,7 +393,7 @@ ${voci.map(card).join('\n')}
     .join('\n');
 }
 
-function homePage(scenes, sito) {
+function homePage(scenes, sito, pesoArchivio) {
   const apertura = scenes.find((s) => s.data.id === sito.apertura?.scena) || scenes[0];
   const chi = sito.chiCeDietro || {};
   const servizi = sito.cosaPossiamoFare || {};
@@ -371,6 +433,9 @@ ${(chi.paragrafi || []).map((p) => `<p>${testo(p)}</p>`).join('\n')}`;
 <section class="contenitore sezione" id="animazioni" data-comparsa>
   <h2>${esc(sito.galleria?.titolo || 'Le animazioni')}</h2>
   <p class="testo">${esc(sito.galleria?.intro || '')}</p>
+  <p class="azioni">
+    <a class="bottone" href="media/${ARCHIVIO}" download>↓ Scarica tutti i video e gli schemi (${pesoArchivio})</a>
+  </p>
   ${galleria(scenes)}
 </section>
 
@@ -437,6 +502,36 @@ ${
   });
 }
 
+/**
+ * Archivio unico con tutti i video e tutti gli schemi. Chi prepara una serata
+ * tecnica non vuole scaricare tredici volte: vuole una cartella.
+ */
+async function creaArchivio(elenco, mediaDir) {
+  const voci = [];
+  const indice = ["Animazioni tattiche — video e schemi", ''];
+
+  for (const { data, duration } of elenco) {
+    const mp4 = path.join(mediaDir, `${data.id}.mp4`);
+    const png = path.join(mediaDir, `${data.id}-schema.png`);
+    if (existsSync(mp4)) {
+      voci.push({ name: `video/${data.id}.mp4`, data: await readFile(mp4) });
+    }
+    if (existsSync(png)) {
+      voci.push({ name: `schemi/${data.id}.png`, data: await readFile(png) });
+    }
+    indice.push(`${data.title} (${duration.toFixed(1)}s)`);
+    indice.push(`  ${data.principle}`);
+    if (data.source) indice.push(`  Fonte: ${data.source}`);
+    indice.push('');
+  }
+  if (!voci.length) return '';
+
+  voci.push({ name: 'ELENCO.txt', data: Buffer.from(indice.join('\n'), 'utf8') });
+  const zip = createZip(voci);
+  await writeFile(path.join(DIST, 'media', ARCHIVIO), zip);
+  return `${(zip.length / 1024 / 1024).toFixed(1)} MB`;
+}
+
 // --- costruzione ----------------------------------------------------------
 
 await rm(DIST, { recursive: true, force: true });
@@ -467,16 +562,19 @@ for (const [i, entry] of scenes.entries()) {
   await writeFile(path.join(dir, 'index.html'), scenePage(entry, sito, vicine));
 }
 
-await writeFile(path.join(DIST, 'index.html'), homePage(scenes, sito));
 await cp(path.join(ROOT, 'site', 'stile.css'), path.join(DIST, 'stile.css'));
 await cp(path.join(ROOT, 'src', 'engine'), path.join(DIST, 'assets', 'engine'), { recursive: true });
 
 const media = path.join(ROOT, 'public', 'media');
+let pesoArchivio = '';
 if (existsSync(media)) {
   await cp(media, path.join(DIST, 'media'), { recursive: true });
+  pesoArchivio = await creaArchivio(scenes, media);
 } else {
   console.warn('  ! nessun media esportato: esegui `npm run esporta` per avere video e anteprime');
 }
+
+await writeFile(path.join(DIST, 'index.html'), homePage(scenes, sito, pesoArchivio));
 
 console.log(`\n  ✔ dist/ pronto — ${scenes.length} esercitazione/i\n`);
 for (const s of scenes) console.log(`    esercizi/${s.data.id}/  (${s.duration.toFixed(1)}s)`);

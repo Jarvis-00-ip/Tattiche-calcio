@@ -483,9 +483,50 @@ a:hover { color: var(--verde-scuro); }
   max-width: var(--misura);
 }
 
-.scarica { font-size: 0.94rem; margin-top: 0.9rem; }
-.scarica a { font-weight: 600; text-decoration: none; }
-.scarica a:hover { text-decoration: underline; }
+/* --- scaricare e condividere -------------------------------------------- */
+
+.scarica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+}
+
+.scheda__link { display: block; }
+
+.scheda__scarica {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 1rem 0.9rem;
+  font-size: 0.85rem;
+}
+.scheda__scarica a {
+  color: var(--grigio);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+.scheda__scarica a:hover { color: var(--verde); text-decoration: underline; }
+
+.versione {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--grigio);
+  white-space: nowrap;
+}
+.barra .versione {
+  margin-left: auto;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: #fff;
+}
+.barra .menu + .versione { margin-left: 0.75rem; }
+
+@media (max-width: 40rem) {
+  .barra .versione { display: none; }
+}
 
 /* --- contatto ---------------------------------------------------------- */
 

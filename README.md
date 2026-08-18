@@ -88,6 +88,21 @@ dice cosa guardare.
 Le fasi non si scrivono: si ricavano dai tempi degli step (vedi
 `docs/formato-scena.md`). Quello che si scrive è la `label` di ogni movimento.
 
+### Scaricare e condividere
+
+Ogni pagina ha i pulsanti per il **video MP4** e per l'**immagine dello schema**,
+e sul telefono un pulsante **Condividi** che passa dal foglio di condivisione del
+sistema: da lì il video finisce su WhatsApp in due tocchi, senza doverlo cercare
+nei download. Nella galleria i due link sono anche sotto ogni scheda, e in cima
+c'è l'archivio con tutti i video e tutti gli schemi (`animazioni-tattiche.zip`,
+generato dal build, con dentro un `ELENCO.txt` che riporta anche le fonti).
+
+### Il numero di versione
+
+In fondo a ogni pagina — e nella barra in alto finché i testi sono in bozza —
+c'è data, ora e commit della pubblicazione. Serve a rispondere a una domanda
+sola: *sto guardando l'aggiornamento o la pagina vecchia rimasta in cache?*
+
 ### Il controllo geometrico
 
 `npm run verifica` è la rete di sicurezza contro le animazioni che sembrano
