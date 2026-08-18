@@ -2,7 +2,7 @@
 // La tavolozza e' quella dei disegni tattici: campo verde, attaccanti rossi,
 // difensori gialli, tracce nere. Niente colori nuovi.
 
-import { COLORS, drawPitch, drawCone, drawSmallGoal } from './pitch.js';
+import { COLORS, drawPitch, drawCone, drawSmallGoal, drawZone, drawMarking } from './pitch.js';
 import { pathPoint, pathDirection, normal, scale, add } from './geometry.js';
 
 const PLAYER_RADIUS = 1.45; // metri
@@ -139,9 +139,18 @@ function drawBall(ctx, view, ball) {
   ctx.restore();
 }
 
-function drawProp(ctx, view, prop) {
+function drawProp(ctx, view, prop, state) {
   if (prop.type === 'cone') drawCone(ctx, view, prop.at);
   else if (prop.type === 'gate' || prop.type === 'meta') drawSmallGoal(ctx, view, prop);
+  else if (prop.type === 'zone') drawZone(ctx, view, prop);
+  else if (prop.type === 'marcatura') {
+    // segue la coppia marcatore/marcato mentre si muove
+    const pts = (prop.around || [])
+      .map((id) => state.actors.find((a) => a.id === id))
+      .filter(Boolean)
+      .map((a) => a.pos);
+    drawMarking(ctx, view, pts);
+  }
 }
 
 /** Riquadro con il titolo, come nelle figure dei manuali. Usato nel PNG finale. */
@@ -176,7 +185,7 @@ function drawCaption(ctx, view, caption) {
 export function drawFrame(ctx, view, state, { props = [], caption = null } = {}) {
   ctx.clearRect(0, 0, view.widthPx, view.heightPx);
   drawPitch(ctx, view);
-  for (const p of props) drawProp(ctx, view, p);
+  for (const p of props) drawProp(ctx, view, p, state);
   for (const trace of state.traces) drawTrace(ctx, view, trace);
   for (const actor of state.actors) drawPlayer(ctx, view, actor);
   drawBall(ctx, view, state.ball);

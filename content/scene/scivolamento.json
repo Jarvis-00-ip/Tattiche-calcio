@@ -1,0 +1,63 @@
+{
+  "id": "scivolamento",
+  "title": "Difendersi sulla sovrapposizione: lo scivolamento",
+  "principle": "Sulla sovrapposizione i difensori si passano le marcature scivolando, non inseguendo.",
+  "category": "Giovanissimi, Allievi, Juniores",
+  "source": "A. Pagan, «Allenare i principi di tattica con il 2>2», allenatore.net n. 51, marzo 2008 — figura 12 (relazione sulla serata di M. Viscidi).",
+  "description": "A scarica e si sovrappone. Per neutralizzarla D scivola verso l'esterno sul movimento senza palla di A, e C scivola sul nuovo portatore B mettendosi in difesa della porta.",
+  "coachingPoints": [
+    "Si scivola, non si insegue: chi rincorre il proprio uomo attraverso il campo arriva sempre secondo.",
+    "Lo scambio di marcatura si chiama a voce, prima che l'avversario passi.",
+    "Chi prende il nuovo portatore si mette fra il pallone e la porta, non addosso all'avversario.",
+    "L'ultimo difensore non deve farsi superare sull'esterno: da lì nasce il cross o l'ingresso in area."
+  ],
+  "commonErrors": [
+    "I due difensori seguono ciascuno il proprio uomo e si incrociano, lasciando aperta la zona centrale.",
+    "Nessuno dei due parla e la sovrapposizione entra senza avversari.",
+    "Si scivola troppo tardi, quando il compagno ha già perso la posizione."
+  ],
+  "order": 12,
+  "group": "Comportamenti difensivi",
+  "view": "attacking-half",
+  "hold": 1.8,
+  "checks": {
+    "_nota": "Lo scivolamento finisce con il difensore addosso a chi si e' sovrapposto: e' l'esito voluto.",
+    "minSpacing": 1.7
+  },
+  "actors": [
+    { "id": "S", "role": "attacker", "label": "", "at": [0, 47] },
+    { "id": "A", "role": "attacker", "label": "A", "at": [6, 27] },
+    { "id": "B", "role": "attacker", "label": "B", "at": [-6, 21] },
+    { "id": "C", "role": "defender", "label": "C", "at": [4, 18] },
+    { "id": "D", "role": "defender", "label": "D", "at": [-4.2, 16.2] },
+    { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
+  ],
+  "props": [
+    { "type": "zone", "from": [-15, 8], "to": [-6, 15], "label": "ZONA PERICOLOSA DA DIFENDERE" },
+    { "type": "cone", "at": [-12, 0] },
+    { "type": "cone", "at": [12, 0] },
+    { "type": "cone", "at": [-12, 23] },
+    { "type": "cone", "at": [12, 23] }
+  ],
+  "ball": { "with": "S" },
+  "steps": [
+    { "id": "servizio", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
+    { "id": "conduzione", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
+    { "id": "pressione", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
+    { "id": "scarico", "kind": "pass", "from": "A", "to": "B", "at": 3.5, "dur": 0.9, "receiver": "B" },
+    { "id": "sovrapposizione", "kind": "run", "actor": "A", "to": [-12, 14], "via": [-11, 26.5], "at": 3.7, "dur": 3.4 },
+    { "id": "punta-il-difensore", "kind": "carry", "actor": "B", "to": [-4.6, 19.4], "at": 4.5, "dur": 0.9 },
+    { "id": "scivola-sullesterno", "kind": "run", "actor": "D", "to": [-9.5, 17.4], "at": 4.4, "dur": 1.6 },
+    { "id": "scivola-sul-portatore", "kind": "run", "actor": "C", "to": [-2.2, 18.4], "at": 4.6, "dur": 1.4 },
+    {
+      "id": "pallone-nella-zona",
+      "kind": "pass",
+      "from": "B",
+      "to": [-11.4, 12.6],
+      "at": 5.8,
+      "dur": 1.0,
+      "receiver": "A",
+      "contested": true
+    }
+  ]
+}

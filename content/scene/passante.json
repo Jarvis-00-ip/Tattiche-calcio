@@ -16,6 +16,8 @@
     "A alza la testa solo dopo aver condotto: il tempo del passaggio è già passato.",
     "Passaggio troppo forte, che finisce sul fondo o fra le braccia del portiere."
   ],
+  "order": 1,
+  "group": "Principi offensivi",
   "view": "attacking-half",
   "hold": 1.6,
   "checks": {
@@ -27,8 +29,8 @@
     { "id": "S", "role": "attacker", "label": "", "at": [0, 47] },
     { "id": "A", "role": "attacker", "label": "A", "at": [6, 27] },
     { "id": "B", "role": "attacker", "label": "B", "at": [-6, 21] },
-    { "id": "C", "role": "defender", "label": "", "at": [4, 18] },
-    { "id": "D", "role": "defender", "label": "", "at": [-4.2, 16.2] },
+    { "id": "C", "role": "defender", "label": "C", "at": [4, 18] },
+    { "id": "D", "role": "defender", "label": "D", "at": [-4.2, 16.2] },
     { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
   ],
   "props": [

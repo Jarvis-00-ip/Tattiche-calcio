@@ -213,6 +213,76 @@ export function drawCone(ctx, view, [x, y]) {
   ctx.restore();
 }
 
+/**
+ * Zona da difendere: rettangolo tratteggiato con velatura, come nelle figure
+ * dell'articolo. Serve a dire «il pericolo e' qui», non a decorare.
+ */
+export function drawZone(ctx, view, { from, to, label }) {
+  const [x0, y0] = view.toPx(from);
+  const [x1, y1] = view.toPx(to);
+  const x = Math.min(x0, x1);
+  const y = Math.min(y0, y1);
+  const w = Math.abs(x1 - x0);
+  const h = Math.abs(y1 - y0);
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(20, 20, 20, 0.07)';
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = COLORS.lines;
+  ctx.lineWidth = Math.max(1.5, view.m(0.22));
+  ctx.setLineDash([view.m(1.1), view.m(0.7)]);
+  ctx.strokeRect(x, y, w, h);
+  ctx.restore();
+
+  if (!label) return;
+  // Etichetta in un riquadro bianco, come nelle figure: sopra le righe del
+  // campo il testo nudo diventa illeggibile.
+  const fontSize = Math.max(9, Math.round(view.m(1.3)));
+  ctx.save();
+  ctx.font = `600 ${fontSize}px system-ui, -apple-system, Segoe UI, Roboto, sans-serif`;
+  const pad = fontSize * 0.5;
+  const boxW = ctx.measureText(label).width + pad * 2;
+  const boxH = fontSize + pad * 1.4;
+  const boxX = Math.min(Math.max(x + w / 2 - boxW / 2, 4), view.widthPx - boxW - 4);
+  const boxY = Math.max(y - boxH - fontSize * 0.5, 4);
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = COLORS.ink;
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([]);
+  ctx.fillRect(boxX, boxY, boxW, boxH);
+  ctx.strokeRect(boxX, boxY, boxW, boxH);
+  ctx.fillStyle = COLORS.ink;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, boxX + pad, boxY + boxH / 2);
+  ctx.restore();
+}
+
+/**
+ * Cerchio di marcatura: dice che quel difensore sta addosso a quell'attaccante.
+ * Si disegna attorno alle posizioni correnti dei due giocatori, quindi segue
+ * la coppia mentre si muove.
+ */
+export function drawMarking(ctx, view, points) {
+  if (points.length < 2) return;
+  const xs = points.map((p) => p[0]);
+  const ys = points.map((p) => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const rx = (Math.max(...xs) - Math.min(...xs)) / 2 + 2.4;
+  const ry = (Math.max(...ys) - Math.min(...ys)) / 2 + 2.4;
+  const [px, py] = view.toPx([cx, cy]);
+
+  ctx.save();
+  ctx.strokeStyle = COLORS.defender;
+  ctx.lineWidth = Math.max(2, view.m(0.3));
+  ctx.setLineDash([view.m(1.2), view.m(0.9)]);
+  ctx.beginPath();
+  ctx.ellipse(px, py, view.m(rx), view.m(ry), 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** Porticina / meta: due paletti e la linea da superare. */
 export function drawSmallGoal(ctx, view, { from, to }) {
   ctx.save();

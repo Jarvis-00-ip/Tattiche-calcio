@@ -1,0 +1,58 @@
+{
+  "id": "difesa-dai-e-vai-marcatura",
+  "title": "Difendersi sul dai e vai: marcare e anticipare",
+  "principle": "Chi ha scelto di marcare stretto deve cercare l'anticipo sullo scarico.",
+  "category": "Giovanissimi, Allievi, Juniores",
+  "source": "A. Pagan, «Allenare i principi di tattica con il 2>2», allenatore.net n. 51, marzo 2008 — figura 9 (relazione sulla serata di M. Viscidi).",
+  "description": "C esce in pressione su A e, quando A scarica e riparte, scappa all'indietro senza perderlo di vista. D, che ha scelto di marcare stretto B, esce sul pallone e anticipa lo scarico.",
+  "coachingPoints": [
+    "Chi marca stretto ha una sola soluzione sullo scarico: arrivarci prima. Metà misura significa fallo o gol.",
+    "L'anticipo si prepara con la posizione, mezzo passo davanti all'avversario dal lato del pallone.",
+    "C non guarda il pallone: scappa insieme all'attaccante che è ripartito.",
+    "Nell'1 contro 1 il portatore va marcato all'interno, per mandarlo verso l'esterno."
+  ],
+  "commonErrors": [
+    "Il difensore parte per l'anticipo in ritardo e arriva addosso all'avversario.",
+    "C resta a guardare il passaggio e perde di due metri l'uomo che gli è partito alle spalle.",
+    "Si anticipa dal lato sbagliato e l'attaccante si gira dentro il campo."
+  ],
+  "order": 10,
+  "group": "Comportamenti difensivi",
+  "view": "attacking-half",
+  "hold": 1.8,
+  "checks": { "minSpacing": 1.7 },
+  "actors": [
+    { "id": "S", "role": "attacker", "label": "", "at": [0, 47] },
+    { "id": "A", "role": "attacker", "label": "A", "at": [6, 27] },
+    { "id": "B", "role": "attacker", "label": "B", "at": [-6, 21] },
+    { "id": "C", "role": "defender", "label": "C", "at": [4, 18] },
+    { "id": "D", "role": "defender", "label": "D", "at": [-4.2, 16.2] },
+    { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
+  ],
+  "props": [
+    { "type": "marcatura", "around": ["B", "D"] },
+    { "type": "cone", "at": [-12, 0] },
+    { "type": "cone", "at": [12, 0] },
+    { "type": "cone", "at": [-12, 23] },
+    { "type": "cone", "at": [12, 23] }
+  ],
+  "ball": { "with": "S" },
+  "steps": [
+    { "id": "servizio", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
+    { "id": "conduzione", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
+    { "id": "pressione", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
+    { "id": "anticipo", "kind": "run", "actor": "D", "to": [-4.6, 19.6], "at": 3.5, "dur": 0.9 },
+    { "id": "vai", "kind": "run", "actor": "A", "to": [4, 13], "at": 3.7, "dur": 1.7 },
+    { "id": "scappa-con-lattaccante", "kind": "run", "actor": "C", "to": [5.6, 14.8], "at": 3.8, "dur": 1.7 },
+    {
+      "id": "scarico-anticipato",
+      "kind": "pass",
+      "from": "A",
+      "to": [-4.4, 19.4],
+      "at": 3.5,
+      "dur": 0.9,
+      "receiver": "D",
+      "contested": true
+    }
+  ]
+}

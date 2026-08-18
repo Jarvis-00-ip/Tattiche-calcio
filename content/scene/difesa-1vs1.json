@@ -1,0 +1,45 @@
+{
+  "id": "difesa-1vs1",
+  "title": "Difendersi nell'1 contro 1",
+  "principle": "Marcare l'attaccante all'interno per mandarlo in una zona meno pericolosa.",
+  "category": "Pulcini, Esordienti, Giovanissimi",
+  "source": "A. Pagan, «Allenare i principi di tattica con il 2>2», allenatore.net n. 51, marzo 2008 — figura 13 (relazione sulla serata di M. Viscidi).",
+  "description": "Nel dribbling il problema è del singolo, non della collaborazione: il difensore si orienta con il corpo, marca dentro il campo e manda l'avversario fuori, dove la conclusione è più difficile.",
+  "coachingPoints": [
+    "Il corpo è orientato per chiudere l'interno: la porta si difende con la posizione, non con la scivolata.",
+    "Si temporeggia davanti al pallone e si invita l'avversario verso l'esterno.",
+    "La distanza giusta è quella da cui si arriva sul pallone in un passo: né addosso né lontani.",
+    "Vale anche sul tiro: togliere lo spazio prima, non tuffarsi dopo."
+  ],
+  "commonErrors": [
+    "Il difensore si mette frontale e lascia aperte tutte e due le strade.",
+    "Si va a contrasto sul primo tocco e si viene saltati in velocità.",
+    "Si manda l'avversario dentro il campo, cioè verso la porta."
+  ],
+  "order": 13,
+  "group": "Comportamenti difensivi",
+  "view": "attacking-half",
+  "hold": 1.8,
+  "checks": {
+    "_nota": "E' un uno contro uno: difensore e attaccante restano a distanza di contrasto.",
+    "minSpacing": 1.8
+  },
+  "actors": [
+    { "id": "A", "role": "attacker", "label": "A", "at": [2, 24] },
+    { "id": "B", "role": "attacker", "label": "B", "at": [-7, 21] },
+    { "id": "C", "role": "defender", "label": "C", "at": [2, 19.5] },
+    { "id": "D", "role": "defender", "label": "D", "at": [-4.6, 16.4] },
+    { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
+  ],
+  "props": [
+    { "type": "cone", "at": [-12, 0] },
+    { "type": "cone", "at": [12, 0] },
+    { "type": "cone", "at": [-12, 23] },
+    { "type": "cone", "at": [12, 23] }
+  ],
+  "ball": { "with": "A" },
+  "steps": [
+    { "id": "portato-fuori", "kind": "carry", "actor": "A", "to": [9.5, 16.5], "via": [4.5, 21], "at": 0.4, "dur": 2.2 },
+    { "id": "chiude-linterno", "kind": "run", "actor": "C", "to": [6, 17.4], "via": [3, 20], "at": 0.6, "dur": 2.1 }
+  ]
+}

@@ -193,12 +193,7 @@ function contattoBlocco(sito, up = '') {
   );
 }
 
-function homePage(scenes, sito) {
-  const apertura = scenes.find((s) => s.data.id === sito.apertura?.scena) || scenes[0];
-
-  const cards = scenes
-    .map(
-      (s) => `<li class="scheda">
+const card = (s) => `<li class="scheda">
   <a href="esercizi/${s.data.id}/">
     <img src="media/${s.data.id}-schema.png" alt="Schema completo: ${esc(s.data.title)}" loading="lazy" width="1600" height="${Math.round(1600 / viewAspect(s.data.view))}">
     <div class="scheda__testo">
@@ -207,10 +202,28 @@ function homePage(scenes, sito) {
       <p class="etichetta">${esc(s.data.category || '')}</p>
     </div>
   </a>
-</li>`,
+</li>`;
+
+/** La galleria segue l'ordine didattico dichiarato nelle scene, non l'alfabeto. */
+function galleria(scenes) {
+  const gruppi = new Map();
+  for (const s of scenes) {
+    const g = s.data.group || 'Le animazioni';
+    if (!gruppi.has(g)) gruppi.set(g, []);
+    gruppi.get(g).push(s);
+  }
+  return [...gruppi.entries()]
+    .map(
+      ([titolo, voci]) => `<h3 class="gruppo">${esc(titolo)}</h3>
+<ul class="galleria">
+${voci.map(card).join('\n')}
+</ul>`,
     )
     .join('\n');
+}
 
+function homePage(scenes, sito) {
+  const apertura = scenes.find((s) => s.data.id === sito.apertura?.scena) || scenes[0];
   const chi = sito.chiCeDietro || {};
   const chiTesto = `<h2>${esc(chi.titolo || "Chi c'è dietro")}</h2>
 ${(chi.paragrafi || []).map((p) => `<p class="testo">${testo(p)}</p>`).join('\n')}`;
@@ -228,9 +241,7 @@ ${(chi.paragrafi || []).map((p) => `<p class="testo">${testo(p)}</p>`).join('\n'
 <section>
   <h2>${esc(sito.galleria?.titolo || 'Le animazioni')}</h2>
   <p class="testo">${esc(sito.galleria?.intro || '')}</p>
-  <ul class="galleria">
-${cards}
-  </ul>
+  ${galleria(scenes)}
 </section>
 
 <section class="chi">
@@ -300,6 +311,9 @@ for (const file of files) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'index.html'), scenePage(entry, sito));
 }
+
+// ordine didattico: prima i principi offensivi, poi i comportamenti difensivi
+scenes.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 await writeFile(path.join(DIST, 'index.html'), homePage(scenes, sito));
 await cp(path.join(ROOT, 'site', 'stile.css'), path.join(DIST, 'stile.css'));

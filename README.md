@@ -14,13 +14,16 @@ dati è in [`docs/formato-scena.md`](docs/formato-scena.md).
 | 0 — contenuti (esercitazioni di papà) | **da fare**: è il collo di bottiglia vero |
 | 1 — motore ed esportazione | ✅ fatto |
 | 2 — prima animazione vera | ✅ `passante`, **da far validare a papà** |
-| 3 — le altre animazioni | da fare, una alla volta |
+| 3 — le altre animazioni | ✅ 13 scene dalle figure 1-13 dell'articolo, **da validare** |
 | 4 — sito (homepage, contatti) | homepage completa, **testi in bozza da riscrivere** |
 | 5 — pubblicazione e prova sul campo | da fare |
 
 Le animazioni attuali sono costruite sull'articolo del 2>2 di A. Pagan
-(vedi [`docs/fonte-2vs2-pagan.md`](docs/fonte-2vs2-pagan.md)): servono a mettere
-alla prova il motore. Il contenuto vero del sito restano le esercitazioni di papà.
+(vedi [`docs/fonte-2vs2-pagan.md`](docs/fonte-2vs2-pagan.md)): sette principi
+offensivi e sei comportamenti difensivi, cioè le figure 1-13. Servono a mettere
+alla prova il motore e a far vedere com'è fatto il sito pieno. Il contenuto vero
+restano le esercitazioni di papà: queste sono materiale altrui e vanno tenute
+solo finché non ci sono le sue.
 
 ## Comandi
 
@@ -39,7 +42,7 @@ Ogni comando accetta il nome di una scena: `npm run verifica passante`.
 ## Come è fatto
 
 ```
-content/scene/*.json    una esercitazione = un file di dati
+content/scene/*.json    una esercitazione = un file di dati (13 scene)
 content/sito.json       i testi del sito (i DA SCRIVERE vanno riempiti a mano)
 src/engine/             il motore, uguale per tutte le scene
   geometry.js             percorsi, velocità, distanze punto-retta
@@ -89,8 +92,10 @@ Serve un ffmpeg con H.264: il pacchetto `ffmpeg-static` lo installa da solo con
 
 ## Cosa manca prima di pubblicare
 
-1. La validazione di papà sull'animazione `passante`: se il movimento non lo
-   convince, si sistema ora, non dopo averne fatte sei.
+1. La validazione di papà, a partire da `passante`: se il movimento non lo
+   convince il problema è nel motore o nell'interpretazione, e si sistema
+   adesso. Le altre dodici sono costruite con gli stessi tempi e le stesse
+   distanze, quindi una correzione lì vale per tutte.
 2. **I testi in `content/sito.json` sono una bozza**, scritta per far vedere la
    forma della pagina. Vanno riscritti con le vostre parole: si sente subito la
    differenza fra un allenatore che parla e un testo di marketing.

@@ -153,6 +153,15 @@ a:hover { color: var(--rosso); }
 
 /* --- galleria --------------------------------------------------------- */
 
+.gruppo {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grigio);
+  margin: 2rem 0 0.9rem;
+}
+
 .galleria {
   display: grid;
   gap: 1.5rem;

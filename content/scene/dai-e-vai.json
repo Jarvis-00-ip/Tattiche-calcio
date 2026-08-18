@@ -1,0 +1,59 @@
+{
+  "id": "dai-e-vai",
+  "title": "2 contro 2 con dai e vai",
+  "principle": "Passa, cambia passo e ricevi di prima nello spazio dietro il difensore.",
+  "category": "Pulcini, Esordienti, Giovanissimi",
+  "source": "A. Pagan, «Allenare i principi di tattica con il 2>2», allenatore.net n. 51, marzo 2008 — figura 3 (relazione sulla serata di M. Viscidi).",
+  "description": "A passa a B e attacca lo spazio dietro il difensore; B restituisce di prima intenzione sulla corsa del compagno.",
+  "coachingPoints": [
+    "Il cambio di passo è dopo il passaggio, non prima: è quello che stacca il marcatore.",
+    "B gioca di prima: se controlla, il tempo è già passato e la difesa si è ricomposta.",
+    "Il muro va messo sulla corsa, davanti al compagno, non sui suoi piedi.",
+    "A parte da dietro la linea del pallone: così il passaggio in profondità resta buono."
+  ],
+  "commonErrors": [
+    "A passa e si ferma un attimo a guardare il compagno.",
+    "B stoppa il pallone e poi cerca il compagno: la triangolazione è finita.",
+    "Il ritorno arriva alle spalle di A e lo costringe a fermarsi."
+  ],
+  "order": 3,
+  "group": "Principi offensivi",
+  "view": "attacking-half",
+  "hold": 1.6,
+  "checks": { "minSpacing": 2.4 },
+  "actors": [
+    { "id": "S", "role": "attacker", "label": "", "at": [0, 47] },
+    { "id": "A", "role": "attacker", "label": "A", "at": [6, 27] },
+    { "id": "B", "role": "attacker", "label": "B", "at": [-6, 21] },
+    { "id": "C", "role": "defender", "label": "C", "at": [4, 18] },
+    { "id": "D", "role": "defender", "label": "D", "at": [-4.2, 16.2] },
+    { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
+  ],
+  "props": [
+    { "type": "cone", "at": [-12, 0] },
+    { "type": "cone", "at": [12, 0] },
+    { "type": "cone", "at": [-12, 23] },
+    { "type": "cone", "at": [12, 23] }
+  ],
+  "ball": { "with": "S" },
+  "steps": [
+    { "id": "servizio", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
+    { "id": "conduzione", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
+    { "id": "pressione", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
+    { "id": "dai", "kind": "pass", "from": "A", "to": "B", "at": 3.5, "dur": 0.8, "receiver": "B" },
+    { "id": "vai", "kind": "run", "actor": "A", "to": [3.4, 11.5], "via": [1, 17], "at": 3.7, "dur": 1.9 },
+    { "id": "uscita-difensore", "kind": "run", "actor": "D", "to": [-8, 18.2], "at": 3.6, "dur": 0.9 },
+    { "id": "rientro-difensore", "kind": "run", "actor": "C", "to": [4.2, 17.5], "at": 4.4, "dur": 1.0 },
+    {
+      "id": "muro",
+      "kind": "pass",
+      "from": "B",
+      "to": [3, 10.6],
+      "at": 4.4,
+      "dur": 0.9,
+      "receiver": "A",
+      "behindLine": true,
+      "checkOffside": true
+    }
+  ]
+}

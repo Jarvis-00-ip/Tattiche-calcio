@@ -13,41 +13,77 @@ sito: questo è il banco di prova del motore.
 > L'obiettivo principale di ogni squadra in fase offensiva è riuscire a mettere
 > il pallone dietro la linea difensiva.
 
-Da lì discendono i sei sviluppi che l'articolo analizza uno per uno.
+Da lì discendono i sei sviluppi che l'articolo analizza uno per uno, e i
+comportamenti difensivi che li contrastano.
 
 ## Figure dell'articolo e stato delle animazioni
 
-| fig. | sviluppo | contenuto | scena |
-|---|---|---|---|
-| 1 | **passante** | passaggio in profondità dietro l'ultimo difensore | ✅ `passante` |
-| 2 | sovrapposizione | il giocatore senza palla passa dietro al portatore e attacca lo spazio | da fare |
-| 3 | dai e vai | passaggio, cambio di passo, muro di prima sulla corsa | da fare |
-| 4 | taglio | corsa in diagonale davanti all'ultimo difensore | da fare |
-| 5-6 | dribbling | 1>1; se il secondo difensore stringe, scarico per il compagno | da fare |
-| — | tiro in porta | il compagno allarga per creare spazio alla conclusione | da fare |
-| 7-8 | marcare o coprire | «più marco meno copro, più copro meno marco» | da fare |
-| 9-10 | difesa sul dai e vai | il difensore che marca cerca l'anticipo, quello in copertura l'intercetto | da fare |
-| 11 | dai e vai indietro (sostegno) | il portatore spalle alla porta scarica e attacca lo spazio | da fare |
-| 12 | difesa sulla sovrapposizione | scivolamento e scambio delle marcature | da fare |
-| 13 | difesa nel dribbling | marcare all'interno per mandare l'avversario fuori | da fare |
-| 14-22 | otto esercitazioni | mete, porte, possesso, ripartenza, ampiezza, cross | da fare |
+### Principi offensivi
 
-## Note tecniche prese dall'articolo, utili quando si animano le figure
+| fig. | sviluppo | scena |
+|---|---|---|
+| 1 | **passante** — passaggio in profondità dietro l'ultimo difensore | ✅ `passante` |
+| 2 | **sovrapposizione** — il giocatore senza palla passa dietro al portatore | ✅ `sovrapposizione` |
+| 3 | **dai e vai** — passaggio, cambio di passo, muro di prima | ✅ `dai-e-vai` |
+| 4 | **taglio** — corsa in diagonale davanti al proprio marcatore | ✅ `taglio` |
+| 5 | **dribbling** — 1>1 per creare superiorità numerica | ✅ `dribbling` |
+| 6 | dribbling, soluzione B — scarico se il secondo difensore stringe | ✅ `dribbling-scarico` |
+| 11 | **dai e vai dietro** — scarico sul sostegno spalle alla porta | ✅ `dai-e-vai-dietro` |
+| — | tiro in porta — il compagno allarga per creare spazio | senza figura nell'articolo |
+
+### Comportamenti difensivi
+
+| fig. | comportamento | scena |
+|---|---|---|
+| 7 | **marcare** — «più marco meno copro» | ✅ `marcatura` |
+| 8 | **coprire** — «più copro meno marco» | ✅ `copertura` |
+| 9 | difesa sul dai e vai: chi marca cerca l'anticipo | ✅ `difesa-dai-e-vai-marcatura` |
+| 10 | difesa sul dai e vai: chi copre cerca l'intercetto | ✅ `difesa-dai-e-vai-copertura` |
+| 12 | difesa sulla sovrapposizione: lo scivolamento | ✅ `scivolamento` |
+| 13 | difesa nel dribbling: marcare dentro, mandare fuori | ✅ `difesa-1vs1` |
+
+### Le otto esercitazioni (fig. 14-22)
+
+Non ancora animate. Non è una dimenticanza: sono impianti di lavoro, non
+situazioni di gioco, e chiedono al motore cose che oggi non sa disegnare —
+campi ridotti e mete, porticine sui quattro lati, giocatori di sponda sulle
+fasce, cross ripetuti. Prima di farle va deciso se al sito servono: un
+allenatore riconosce un principio da uno schema, ma un impianto di allenamento
+lo capisce meglio da una descrizione e una piantina ferma.
+
+| fig. | esercitazione |
+|---|---|
+| 14-15 | 2>2 per andare in meta (con variante 4 contro 2 con le sponde) |
+| 16 | 2>2 per concludere a rete |
+| 17 | 2>2 per l'inserimento e la conclusione |
+| 18 | 2>2 per il mantenimento del possesso |
+| 19 | 2>2>2 per la conquista della palla e la ripartenza |
+| 20 | 2>2 per lo sfruttamento dell'ampiezza |
+| 21 | 2>2 per la difesa e la conclusione in area |
+| 22 | 2>2 per la conclusione sul cross |
+
+## Note tecniche prese dall'articolo, usate nelle animazioni
 
 - **Passante (fig. 1).** Il pallone deve arrivare *dietro* l'ultimo difensore, e
   chi riceve deve partire da dietro la linea del pallone. Sono esattamente i due
   controlli automatici `behindLine` e `checkOffside`.
 - **Taglio (fig. 4).** La corsa passa *davanti* all'ultimo difensore, non dietro:
-  è la differenza con il passante e va vista nell'animazione.
-- **Marcare o coprire (fig. 7-8).** Due animazioni della stessa situazione con
-  un solo comportamento cambiato: rendono evidente il costo di ciascuna scelta.
-  Vanno costruite come due scene gemelle a partire dalle stesse posizioni.
-- **Dai e vai indietro (fig. 11).** Il portatore è spalle alla porta: serve
-  distinguerlo visivamente dal dai e vai in avanti.
+  è la differenza con il passante, e nell'animazione si vede.
+- **Marcare o coprire (fig. 7-8).** Due animazioni della stessa situazione con un
+  solo comportamento cambiato: messe una accanto all'altra rendono evidente il
+  costo di ciascuna scelta. Nella prima il passante arriva, nella seconda il
+  difensore in copertura è già nella zona pericolosa.
+- **Dai e vai (fig. 9-10).** In entrambe il difensore sul portatore non cambia
+  comportamento: scappa all'indietro con il suo avversario. Cambia solo l'altro.
+- **Dai e vai dietro (fig. 11).** Il portatore è spalle alla porta: l'uscita a
+  prendere palla porta fuori posizione il marcatore, ed è quello il vantaggio.
+
+Nelle scene dove la difesa arriva a coprire il passaggio, lo step è marcato
+`"contested": true`: la verifica geometrica lo segnala invece di bocciarlo,
+perché lì la vicinanza al difensore è il punto della figura.
 
 ## Attribuzione
 
-L'articolo è materiale altrui. Se una di queste animazioni finisce online, la
-fonte va citata come è citata nella scena `passante` (campo `source`, mostrato in
-fondo alla pagina). Le esercitazioni di papà, quando arrivano, non hanno questo
-problema e sono il motivo per cui il sito esiste.
+L'articolo è materiale altrui. La fonte è citata in ogni scena (campo `source`,
+mostrato in fondo alla pagina). Le esercitazioni di papà, quando arrivano, non
+hanno questo problema e sono il motivo per cui il sito esiste.

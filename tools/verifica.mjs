@@ -107,7 +107,11 @@ function checkPasses(scene, sceneId, cfg) {
         : distToSegment(at, step.path.from, step.path.to);
       if (d < closest.d) closest = { d, id };
     }
-    if (closest.d < limit) {
+    if (step.contested) {
+      // Alcune figure mostrano apposta un passaggio che la difesa arriva a
+      // coprire: li' la vicinanza al difensore e' il punto, non l'errore.
+      note(sceneId, `${label}: passaggio contrastato per scelta, a ${closest.d.toFixed(2)} m da ${closest.id}`);
+    } else if (closest.d < limit) {
       fail(sceneId, `${label}: il passaggio passa a ${closest.d.toFixed(2)} m dal difensore ${closest.id} (minimo ${limit} m)`);
     } else if (defenders.length) {
       note(sceneId, `${label}: passa a ${closest.d.toFixed(2)} m dal difensore piu' vicino (${closest.id})`);

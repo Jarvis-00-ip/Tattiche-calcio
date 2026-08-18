@@ -80,17 +80,20 @@ export function compileScene(data) {
     return pos;
   }
 
-  /** Un giocatore si sta muovendo? Serve solo a orientare il pallone condotto. */
+  /**
+   * Verso in cui e' rivolto un giocatore: serve a mettere il pallone davanti al
+   * piede giusto. E' quello dell'ultimo movimento iniziato — se restasse
+   * indietro, fra un movimento e l'altro il pallone salterebbe da una parte
+   * all'altra del giocatore.
+   */
   function actorHeading(id, t) {
     const actor = actors.get(id);
+    let heading = [0, -1];
     for (const s of actor.steps) {
-      if (t >= s.at && t <= s.at + s.dur) return pathDirection(s.path, clamp((t - s.at) / s.dur, 0, 1));
+      if (t < s.at) break;
+      heading = pathDirection(s.path, clamp((t - s.at) / s.dur, 0, 1));
     }
-    if (actor.steps.length) {
-      const last = actor.steps[actor.steps.length - 1];
-      if (t > last.at) return pathDirection(last.path, 1);
-    }
-    return [0, -1];
+    return heading;
   }
 
   // --- 2. Percorsi del pallone ---------------------------------------------
