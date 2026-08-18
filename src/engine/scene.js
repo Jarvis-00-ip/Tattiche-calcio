@@ -15,6 +15,13 @@ const BALL_LEAD = 2.3;
 /** Secondi di raccordo fra il punto d'arrivo del passaggio e il piede. */
 const SETTLE = 0.35;
 
+/** Movimenti che partono entro questo scarto appartengono alla stessa fase. */
+const PHASE_GAP = 0.45;
+
+/** Ripiego quando uno step non ha un testo: meglio l'id che niente. */
+const humanise = (id) =>
+  id ? String(id).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) : '';
+
 function fail(msg) {
   throw new Error(`Scena non valida: ${msg}`);
 }
@@ -176,6 +183,33 @@ export function compileScene(data) {
   const hold = typeof data.hold === 'number' ? data.hold : DEFAULT_HOLD;
   const duration = lastEnd + hold;
 
+  // --- 3. Fasi -------------------------------------------------------------
+  // Un allenatore non spiega facendo partire il video: si ferma su un momento
+  // e dice cosa guardare. Le fasi sono quei momenti, ricavati dai tempi degli
+  // step: movimenti che partono quasi insieme (la conduzione e l'uscita del
+  // difensore) sono un momento solo, non due.
+  const phases = [];
+  for (const s of [...steps].sort((a, b) => a.at - b.at)) {
+    const corrente = phases[phases.length - 1];
+    if (corrente && s.at - corrente.at <= PHASE_GAP) corrente.steps.push(s);
+    else phases.push({ at: s.at, steps: [s] });
+  }
+  phases.forEach((p, i) => {
+    p.index = i;
+    p.until = i + 1 < phases.length ? phases[i + 1].at : duration;
+    p.label = p.steps
+      .map((s) => s.label || humanise(s.id))
+      .filter(Boolean)
+      .join(' · ');
+  });
+
+  /** Indice della fase in corso all'istante t. */
+  function phaseAt(t) {
+    let i = 0;
+    for (let k = 0; k < phases.length; k++) if (t >= phases[k].at) i = k;
+    return i;
+  }
+
   /** Stato completo del campo all'istante t. */
   function sampleAt(time) {
     const t = clamp(time, 0, duration);
@@ -210,6 +244,8 @@ export function compileScene(data) {
     actorPosition,
     ballState,
     sampleAt,
+    phases,
+    phaseAt,
     /** Il fotogramma finale: lo schema completo, quello che va in anteprima. */
     finalState: () => sampleAt(duration),
   };

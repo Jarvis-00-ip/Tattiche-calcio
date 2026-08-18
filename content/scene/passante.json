@@ -41,12 +41,13 @@
   ],
   "ball": { "with": "S" },
   "steps": [
-    { "id": "servizio", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
-    { "id": "conduzione", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
-    { "id": "pressione", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
-    { "id": "attacco-spazio", "kind": "run", "actor": "B", "to": [-5.6, 12.2], "via": [-8.4, 16.2], "at": 2.6, "dur": 2.0 },
+    { "id": "servizio", "label": "Il servitore avvia l'azione su A", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
+    { "id": "conduzione", "label": "A conduce e attira il marcatore", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
+    { "id": "pressione", "label": "C esce in pressione sul portatore", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
+    { "id": "attacco-spazio", "label": "B parte da dietro la linea del pallone", "kind": "run", "actor": "B", "to": [-5.6, 12.2], "via": [-8.4, 16.2], "at": 2.6, "dur": 2.0 },
     {
       "id": "passante",
+      "label": "Il passante arriva dietro l'ultimo difensore",
       "kind": "pass",
       "from": "A",
       "to": [-4, 10],

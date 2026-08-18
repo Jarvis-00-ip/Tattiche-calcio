@@ -270,7 +270,8 @@ a:hover { color: var(--verde-scuro); }
   transition: transform var(--transizione);
 }
 .scena__avvia:hover span { transform: scale(1.06); }
-.scena[data-playing="true"] .scena__avvia { opacity: 0; pointer-events: none; }
+.scena[data-playing="true"] .scena__avvia,
+.scena[data-started] .scena__avvia { opacity: 0; pointer-events: none; }
 
 .scena__comandi {
   display: flex;
@@ -296,6 +297,37 @@ a:hover { color: var(--verde-scuro); }
 .scena__btn:active { background: var(--verde-chiaro); }
 
 .scena__scrub { flex: 1; min-height: 44px; accent-color: var(--verde); }
+
+/* --- fasi: si guarda un movimento per volta ----------------------------- */
+
+.scena__fasi {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem 0.6rem;
+  background: var(--verde-velo);
+  border-top: 1px solid var(--bordo);
+}
+.scena__fasi .scena__btn { font-size: 1.25rem; line-height: 1; }
+.scena__fasi .scena__btn:disabled { opacity: 0.35; cursor: default; }
+.scena__fasi .scena__btn:disabled:hover { border-color: var(--bordo); color: var(--inchiostro); }
+
+.scena__fase {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.scena__fase__n {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--verde);
+}
+.scena__fase__testo { color: var(--inchiostro); }
 
 .scena__tempo {
   font-variant-numeric: tabular-nums;

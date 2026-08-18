@@ -39,7 +39,7 @@
   ],
   "ball": { "with": "A" },
   "steps": [
-    { "id": "portato-fuori", "kind": "carry", "actor": "A", "to": [9.5, 16.5], "via": [4.5, 21], "at": 0.4, "dur": 2.2 },
-    { "id": "chiude-linterno", "kind": "run", "actor": "C", "to": [6, 17.4], "via": [3, 20], "at": 0.6, "dur": 2.1 }
+    { "id": "portato-fuori", "label": "A viene indirizzato verso l'esterno", "kind": "carry", "actor": "A", "to": [9.5, 16.5], "via": [4.5, 21], "at": 0.4, "dur": 2.2 },
+    { "id": "chiude-linterno", "label": "C marca all'interno e lo manda fuori", "kind": "run", "actor": "C", "to": [6, 17.4], "via": [3, 20], "at": 0.6, "dur": 2.1 }
   ]
 }

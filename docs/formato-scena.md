@@ -91,8 +91,9 @@ Le inquadrature sono definite in `src/engine/pitch.js`.
 
 ### `steps` — cosa succede
 
-Ogni step ha `at` (secondo d'inizio) e `dur` (durata in secondi). I tempi sono
-espliciti: si leggono e si correggono senza far girare niente.
+Ogni step ha `at` (secondo d'inizio), `dur` (durata in secondi) e `label`, la
+riga che compare nella barra delle fasi. I tempi sono espliciti: si leggono e si
+correggono senza far girare niente.
 
 | `kind` | significato | traccia lasciata |
 |---|---|---|
@@ -103,7 +104,8 @@ espliciti: si leggono e si correggono senza far girare niente.
 
 ```jsonc
 // corsa: "to" è dove si arriva, "via" curva il percorso
-{ "kind": "run", "actor": "B", "to": [-5.6, 12.2], "via": [-8.4, 16.2], "at": 2.6, "dur": 2.0 }
+{ "id": "attacco-spazio", "label": "B parte da dietro la linea del pallone",
+  "kind": "run", "actor": "B", "to": [-5.6, 12.2], "via": [-8.4, 16.2], "at": 2.6, "dur": 2.0 }
 
 // conduzione: il pallone segue chi conduce
 { "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 }
@@ -124,6 +126,21 @@ Campi facoltativi sui passaggi, che servono alla verifica:
 - `checkOffside` — controlla che il ricevente non sia già oltre l'ultimo
   difensore quando il pallone parte.
 - `minClearance` — metri minimi fra il passaggio e i difensori (default 1,5).
+
+### Le fasi
+
+Non si dichiarano: si ricavano dai tempi degli step. Movimenti che partono entro
+**0,45 s** l'uno dall'altro sono una fase sola — la conduzione di A e l'uscita in
+pressione di C sono un momento, non due — e il testo della fase è l'unione delle
+loro `label`.
+
+Sulla pagina la barra delle fasi manda avanti e indietro di un movimento per
+volta, fermandosi alla fine di ciascuno. È il modo in cui un allenatore spiega:
+non fa partire il video, si ferma su un momento e dice cosa guardare. Per questo
+la `label` va scritta come la direbbe lui — «B parte da dietro la linea del
+pallone», non «corsa di B».
+
+Se manca, la `label` viene ricavata dall'`id`: leggibile ma povera. Scrivetela.
 
 ### Durata
 

@@ -67,7 +67,7 @@ src/engine/             il motore, uguale per tutte le scene
   pitch.js                misure del campo e disegno del terreno
   scene.js                dal descrittore allo stato del campo all'istante t
   draw.js                 disegno di un fotogramma
-  player.js               comandi, mobile, movimento ridotto
+  player.js               comandi, fasi, mobile, movimento ridotto
 tools/                  verifica, esportazione, generazione del sito
 public/media/           video e immagini generati (rigenerabili)
 dist/                   il sito generato (non si modifica a mano)
@@ -76,6 +76,17 @@ dist/                   il sito generato (non si modifica a mano)
 Il motore sta in un modulo solo e non sa nulla delle singole esercitazioni.
 Le pagine delle animazioni si generano dai dati: aggiungere la settima
 esercitazione costa un file JSON e un comando.
+
+### La modalità passo-passo
+
+Ogni animazione si può guardare **una fase per volta**: i tasti `‹` e `›` sotto
+il campo mandano avanti e indietro di un movimento, fermandosi alla fine di
+ciascuno, e la riga di testo dice cosa sta succedendo. È il modo in cui un
+allenatore spiega davvero: non fa partire il video, si ferma su un momento e
+dice cosa guardare.
+
+Le fasi non si scrivono: si ricavano dai tempi degli step (vedi
+`docs/formato-scena.md`). Quello che si scrive è la `label` di ogni movimento.
 
 ### Il controllo geometrico
 

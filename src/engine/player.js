@@ -44,6 +44,10 @@ export class SceneAnimation {
     this.playing = false;
     this.rafId = null;
     this.lastTs = 0;
+    /** Se valorizzato, la riproduzione si ferma qui: e' la fine della fase. */
+    this.stopAt = null;
+    /** Finche' e' falso la pagina mostra lo schema completo, non una fase. */
+    this.started = false;
 
     this.root = el('figure', 'scena');
     this.stage = el('div', 'scena__campo');
@@ -63,6 +67,9 @@ export class SceneAnimation {
 
     this.root.appendChild(this.stage);
     if (this.options.controls) this.root.appendChild(this._buildControls());
+    if (this.options.fasi !== false && this.scene.phases.length > 1) {
+      this.root.appendChild(this._buildPhases());
+    }
     container.appendChild(this.root);
 
     this.ctx = this.canvas.getContext('2d');
@@ -124,6 +131,92 @@ export class SceneAnimation {
     return bar;
   }
 
+  /**
+   * Barra delle fasi. Un allenatore non spiega facendo partire il video: si
+   * ferma su un movimento e dice cosa guardare. Qui si va avanti e indietro di
+   * un movimento per volta, e il testo dice sempre a cosa serve.
+   */
+  _buildPhases() {
+    const bar = el('div', 'scena__fasi');
+
+    this.prevBtn = el('button', 'scena__btn', {
+      type: 'button',
+      'aria-label': 'Fase precedente',
+    });
+    this.prevBtn.textContent = '‹';
+    this.prevBtn.addEventListener('click', () => this.goToPhase(this.phaseIndex() - 1));
+    // dal fotogramma finale il primo tocco riparte dall'inizio, non dalla fine
+
+    this.nextBtn = el('button', 'scena__btn', {
+      type: 'button',
+      'aria-label': 'Fase successiva',
+    });
+    this.nextBtn.textContent = '›';
+    this.nextBtn.addEventListener('click', () =>
+      this.goToPhase(this.started ? this.phaseIndex() + 1 : 0),
+    );
+
+    this.phaseText = el('p', 'scena__fase');
+    this.phaseText.setAttribute('aria-live', 'polite');
+    this.phaseCount = el('span', 'scena__fase__n');
+    this.phaseLabel = el('span', 'scena__fase__testo');
+    this.phaseText.append(this.phaseCount, this.phaseLabel);
+
+    bar.append(this.prevBtn, this.phaseText, this.nextBtn);
+    return bar;
+  }
+
+  /**
+   * Primo tocco: da qui in poi comanda l'utente. Il pulsante grande sul campo
+   * sparisce, altrimenti fra una fase e l'altra coprirebbe proprio lo schema
+   * che si sta guardando.
+   */
+  _markStarted() {
+    this.started = true;
+    this.root.dataset.started = 'true';
+  }
+
+  /** Fase mostrata adesso: sul confine si tiene quella appena conclusa. */
+  phaseIndex() {
+    return this.scene.phaseAt(Math.max(0, this.time - 1e-3));
+  }
+
+  /** Riproduce una sola fase e si ferma alla fine. */
+  goToPhase(i) {
+    const fasi = this.scene.phases;
+    this._markStarted();
+    const n = Math.max(0, Math.min(i, fasi.length - 1));
+    const fase = fasi[n];
+    if (this.reduced) {
+      // niente movimento: si salta al fotogramma di fine fase
+      this.pause();
+      this.seek(fase.until - 1e-3);
+      return;
+    }
+    this.pause();
+    this.time = fase.at;
+    this.stopAt = fase.until;
+    this.play({ mantieniFermata: true });
+  }
+
+  _updatePhase() {
+    if (!this.phaseText) return;
+    const fasi = this.scene.phases;
+    if (!this.started) {
+      // stato di partenza: sul campo c'e' lo schema completo, non una fase
+      this.phaseCount.textContent = 'Schema completo';
+      this.phaseLabel.textContent = `${fasi.length} fasi — guardale una per volta`;
+      this.prevBtn.disabled = true;
+      this.nextBtn.disabled = false;
+      return;
+    }
+    const n = this.phaseIndex();
+    this.phaseCount.textContent = `Fase ${n + 1} di ${fasi.length}`;
+    this.phaseLabel.textContent = fasi[n].label;
+    this.prevBtn.disabled = n === 0 && this.time <= fasi[0].at + 1e-3;
+    this.nextBtn.disabled = n === fasi.length - 1;
+  }
+
   _observeSize() {
     const resize = () => {
       const rect = this.stage.getBoundingClientRect();
@@ -166,12 +259,14 @@ export class SceneAnimation {
 
   togglePlay() {
     if (this.playing) this.pause();
-    else this.play();
+    else this.play(); // il pulsante grande fa sempre l'azione intera
   }
 
-  play() {
+  play({ mantieniFermata = false } = {}) {
     // una sola animazione per volta: le altre si fermano
     for (const other of running) if (other !== this) other.pause();
+    this._markStarted();
+    if (!mantieniFermata) this.stopAt = null;
     if (this.time >= this.scene.duration - 1e-3) this.time = 0;
     this.playing = true;
     running.add(this);
@@ -187,6 +282,12 @@ export class SceneAnimation {
       const dt = Math.min((ts - this.lastTs) / 1000, 0.1) * this.speed;
       this.lastTs = ts;
       this.time += dt;
+      if (this.stopAt !== null && this.time >= this.stopAt) {
+        this.time = this.stopAt;
+        this.render();
+        this.pause();
+        return;
+      }
       if (this.time >= this.scene.duration) {
         this.time = this.scene.duration;
         this.render();
@@ -217,6 +318,7 @@ export class SceneAnimation {
   }
 
   seek(t) {
+    this._markStarted();
     this.time = Math.max(0, Math.min(t, this.scene.duration));
     this.render();
   }
@@ -236,6 +338,7 @@ export class SceneAnimation {
     });
     if (this.scrub) this.scrub.value = String(Math.round((this.time / this.scene.duration) * 1000));
     if (this.timeLabel) this.timeLabel.textContent = fmt(this.time);
+    this._updatePhase();
   }
 
   async toggleFullscreen() {
