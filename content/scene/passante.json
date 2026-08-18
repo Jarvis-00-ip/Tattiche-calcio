@@ -1,0 +1,59 @@
+{
+  "id": "passante",
+  "title": "2 contro 2 con passante",
+  "principle": "Mettere il pallone dietro l'ultimo difensore con un passaggio in profondità.",
+  "category": "Esordienti, Giovanissimi, Allievi",
+  "source": "A. Pagan, «Allenare i principi di tattica con il 2>2», allenatore.net n. 51, marzo 2008 — figura 1 (relazione sulla serata di M. Viscidi).",
+  "description": "A riceve dal servitore, conduce e attacca il difensore che esce in pressione; B parte alle spalle dell'ultimo difensore e riceve il passaggio in profondità.",
+  "coachingPoints": [
+    "Il passaggio parte quando il difensore esce in pressione: prima è presto, dopo è tardi.",
+    "B parte da dietro la linea del pallone e taglia dietro l'ultimo difensore, non davanti.",
+    "La conduzione di A serve ad attirare il marcatore, non a guadagnare metri.",
+    "Peso di palla: il pallone deve arrivare nello spazio, non sui piedi di B."
+  ],
+  "commonErrors": [
+    "B parte troppo presto e si trova oltre l'ultimo difensore quando il pallone viene giocato.",
+    "A alza la testa solo dopo aver condotto: il tempo del passaggio è già passato.",
+    "Passaggio troppo forte, che finisce sul fondo o fra le braccia del portiere."
+  ],
+  "view": "attacking-half",
+  "hold": 1.6,
+  "checks": {
+    "minSpacing": 2.5,
+    "maxPlayerSpeed": 8.5,
+    "maxBallSpeed": 26
+  },
+  "actors": [
+    { "id": "S", "role": "attacker", "label": "", "at": [0, 47] },
+    { "id": "A", "role": "attacker", "label": "A", "at": [6, 27] },
+    { "id": "B", "role": "attacker", "label": "B", "at": [-6, 21] },
+    { "id": "C", "role": "defender", "label": "", "at": [4, 18] },
+    { "id": "D", "role": "defender", "label": "", "at": [-4.2, 16.2] },
+    { "id": "P", "role": "keeper", "label": "P", "at": [0, 4.5] }
+  ],
+  "props": [
+    { "type": "cone", "at": [-12, 0] },
+    { "type": "cone", "at": [12, 0] },
+    { "type": "cone", "at": [-12, 23] },
+    { "type": "cone", "at": [12, 23] }
+  ],
+  "ball": { "with": "S" },
+  "steps": [
+    { "id": "servizio", "kind": "pass", "from": "S", "to": "A", "at": 0.2, "dur": 1.7, "receiver": "A" },
+    { "id": "conduzione", "kind": "carry", "actor": "A", "to": [2, 23], "at": 1.95, "dur": 1.5 },
+    { "id": "pressione", "kind": "run", "actor": "C", "to": [4.8, 21.2], "at": 1.6, "dur": 1.2 },
+    { "id": "attacco-spazio", "kind": "run", "actor": "B", "to": [-5.6, 12.2], "via": [-8.4, 16.2], "at": 2.6, "dur": 2.0 },
+    {
+      "id": "passante",
+      "kind": "pass",
+      "from": "A",
+      "to": [-4, 10],
+      "at": 3.3,
+      "dur": 1.1,
+      "receiver": "B",
+      "behindLine": true,
+      "minClearance": 1.5,
+      "checkOffside": true
+    }
+  ]
+}

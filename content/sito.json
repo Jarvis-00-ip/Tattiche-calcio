@@ -1,0 +1,25 @@
+{
+  "_nota": "Testi del sito. I campi con DA SCRIVERE vanno riempiti a mano: il testo del sito lo scrivete voi, non va generato. Finché restano così, le pagine li mostrano evidenziati.",
+
+  "baseUrl": "",
+  "nome": "DA SCRIVERE — nome con cui vi presentate",
+  "frase": "DA SCRIVERE — una riga che dice cosa fate, senza gergo",
+
+  "contatti": {
+    "email": "",
+    "whatsapp": "",
+    "messaggioWhatsapp": "Ciao, ho visto le animazioni tattiche. Vorrei parlarne."
+  },
+
+  "chiCeDietro": {
+    "titolo": "Chi c'è dietro",
+    "testo": "DA SCRIVERE — l'esperienza di papà: anni nel settore giovanile e in prima squadra, categorie allenate, qualifiche, dove allena oggi. Tre o quattro righe.",
+    "foto": ""
+  },
+
+  "cosaPossiamoFare": [
+    "DA SCRIVERE — formazione agli istruttori di una scuola calcio, con il manuale animato del metodo che resta alla società",
+    "DA SCRIVERE — conversione delle esercitazioni di un allenatore in animazioni pronte da mostrare alla squadra",
+    "DA SCRIVERE — supporto visivo per serate tecniche e relazioni"
+  ]
+}

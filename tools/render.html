@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>render</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: #fff; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script type="module">
+      // Pagina di servizio: disegna un fotogramma preciso su richiesta.
+      // Non ha comandi ne' animazione: la usa solo lo script di esportazione,
+      // che avanza il tempo a passi fissi e cattura il canvas.
+      import { compileScene } from '/src/engine/scene.js';
+      import { createView } from '/src/engine/pitch.js';
+      import { drawFrame } from '/src/engine/draw.js';
+
+      const params = new URLSearchParams(location.search);
+      const width = Number(params.get('w') || 1280);
+      const height = Number(params.get('h') || 1072);
+      const wantCaption = params.get('caption') === '1';
+
+      const canvas = document.getElementById('c');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const data = await fetch(`/content/scene/${params.get('scene')}.json`).then((r) => r.json());
+      const scene = compileScene(data);
+      const view = createView(scene.view, width, height);
+      const caption = wantCaption ? (data.captionLines || [data.title]) : null;
+
+      window.__scene = {
+        duration: scene.duration,
+        frame(t) {
+          drawFrame(ctx, view, scene.sampleAt(t), { props: scene.props, caption });
+          return true;
+        },
+      };
+      window.__scene.frame(0);
+      document.body.dataset.ready = 'true';
+    </script>
+  </body>
+</html>

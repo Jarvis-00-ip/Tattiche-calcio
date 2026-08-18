@@ -1,0 +1,98 @@
+# Tattiche calcio — animazioni tattiche
+
+Motore di animazione per esercitazioni di calcio, descrittori di scena in JSON,
+esportazione automatica in video e immagini, e il sito che le pubblica.
+
+Il progetto e le sue regole sono descritti in
+[`docs/piano-sito-portfolio.md`](docs/piano-sito-portfolio.md). Il formato dei
+dati è in [`docs/formato-scena.md`](docs/formato-scena.md).
+
+## A che punto siamo
+
+| fase | stato |
+|---|---|
+| 0 — contenuti (esercitazioni di papà) | **da fare**: è il collo di bottiglia vero |
+| 1 — motore ed esportazione | ✅ fatto |
+| 2 — prima animazione vera | ✅ `passante`, **da far validare a papà** |
+| 3 — le altre animazioni | da fare, una alla volta |
+| 4 — sito (homepage, contatti) | struttura pronta, **testi da scrivere** |
+| 5 — pubblicazione e prova sul campo | da fare |
+
+Le animazioni attuali sono costruite sull'articolo del 2>2 di A. Pagan
+(vedi [`docs/fonte-2vs2-pagan.md`](docs/fonte-2vs2-pagan.md)): servono a mettere
+alla prova il motore. Il contenuto vero del sito restano le esercitazioni di papà.
+
+## Comandi
+
+```bash
+npm install          # una volta sola
+
+npm run verifica     # controllo geometrico di tutte le scene
+npm run esporta      # video MP4 + anteprime PNG in public/media/
+npm run build        # genera il sito in dist/
+npm start            # server di sviluppo su http://127.0.0.1:4173
+npm run anteprima    # serve dist/ su http://127.0.0.1:4174
+```
+
+Ogni comando accetta il nome di una scena: `npm run verifica passante`.
+
+## Come è fatto
+
+```
+content/scene/*.json    una esercitazione = un file di dati
+content/sito.json       i testi del sito (i DA SCRIVERE vanno riempiti a mano)
+src/engine/             il motore, uguale per tutte le scene
+  geometry.js             percorsi, velocità, distanze punto-retta
+  pitch.js                misure del campo e disegno del terreno
+  scene.js                dal descrittore allo stato del campo all'istante t
+  draw.js                 disegno di un fotogramma
+  player.js               comandi, mobile, movimento ridotto
+tools/                  verifica, esportazione, generazione del sito
+public/media/           video e immagini generati (rigenerabili)
+dist/                   il sito generato (non si modifica a mano)
+```
+
+Il motore sta in un modulo solo e non sa nulla delle singole esercitazioni.
+Le pagine delle animazioni si generano dai dati: aggiungere la settima
+esercitazione costa un file JSON e un comando.
+
+### Il controllo geometrico
+
+`npm run verifica` è la rete di sicurezza contro le animazioni che sembrano
+giuste ma non lo sono. Controlla, campionando l'animazione ogni 4 centesimi:
+
+- che nessuno esca dal campo o si sovrapponga a un compagno;
+- che le velocità siano umane (giocatori ≤ 8,5 m/s, pallone ≤ 26 m/s);
+- **la distanza punto-retta fra ogni difensore e ogni passaggio** — un passante
+  che passa a mezzo metro dal difensore è un passante che in campo viene
+  intercettato;
+- che un passaggio dichiarato «dietro la linea» arrivi davvero dietro
+  l'ultimo difensore;
+- che chi riceve non sia già oltre l'ultimo difensore quando il pallone parte
+  (fuorigioco);
+- che pallone e ricevente si incontrino, entro mezzo secondo.
+
+Le soglie si possono stringere scena per scena, nel campo `checks`.
+
+### L'esportazione
+
+`npm run esporta` apre un browser headless, avanza il tempo a passi fissi,
+cattura i fotogrammi e li monta con ffmpeg. Per ogni scena produce:
+
+- `<id>.mp4` — il video, quello che finisce nelle slide e su WhatsApp;
+- `<id>-schema.png` — il fotogramma finale, cioè lo schema completo con tutte le
+  tracce: è l'anteprima della galleria;
+- `<id>-og.png` — la stessa immagine con il titolo, per l'anteprima dei link.
+
+Serve un ffmpeg con H.264: il pacchetto `ffmpeg-static` lo installa da solo con
+`npm install`.
+
+## Cosa manca prima di pubblicare
+
+1. La validazione di papà sull'animazione `passante`: se il movimento non lo
+   convince, si sistema ora, non dopo averne fatte sei.
+2. I testi in `content/sito.json`. Sono segnati `DA SCRIVERE` e restano
+   evidenziati in giallo nelle pagine finché non vengono sostituiti: vanno
+   scritti a mano, non generati.
+3. L'homepage vera (apertura, chi c'è dietro, cosa possiamo fare, contatti):
+   si costruisce quando i testi esistono.
